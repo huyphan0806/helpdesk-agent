@@ -1,0 +1,98 @@
+[
+  {
+    "order_id": "ORD-1001",
+    "phone": "0912345678",
+    "customer_name": "Nguyễn Minh Tuấn",
+    "items": [
+      {
+        "sku": "KB-K2PRO-BR",
+        "name": "Bàn phím cơ KeyChron K2 Pro (Switch Brown)",
+        "qty": 1,
+        "price_vnd": 2190000
+      }
+    ],
+    "total_vnd": 2190000,
+    "status": "delivered",
+    "status_vi": "Đã giao hàng thành công",
+    "estimated_delivery": "2026-12-10",
+    "updated_at": "2026-12-10T15:20:00+07:00"
+  },
+  {
+    "order_id": "ORD-1002",
+    "phone": "0901234567",
+    "customer_name": "Trần Thu Hà",
+    "items": [
+      {
+        "sku": "MS-MX3S-BLK",
+        "name": "Chuột không dây Logitech MX Master 3S",
+        "qty": 1,
+        "price_vnd": 2450000
+      },
+      {
+        "sku": "HUB-UGREEN-7IN1",
+        "name": "Hub USB-C Ugreen 7-in-1 HDMI 4K",
+        "qty": 1,
+        "price_vnd": 690000
+      }
+    ],
+    "total_vnd": 3140000,
+    "status": "shipping",
+    "status_vi": "Đang giao hàng (kho trung chuyển TP.HCM)",
+    "estimated_delivery": "2026-12-15",
+    "updated_at": "2026-12-14T07:10:00+07:00"
+  },
+  {
+    "order_id": "ORD-1003",
+    "phone": "0987654321",
+    "customer_name": "Lê Hoàng Nam",
+    "items": [
+      {
+        "sku": "HP-WH1000XM5",
+        "name": "Tai nghe chống ồn Sony WH-1000XM5",
+        "qty": 1,
+        "price_vnd": 6490000
+      }
+    ],
+    "total_vnd": 6490000,
+    "status": "packing",
+    "status_vi": "Đang đóng gói tại kho",
+    "estimated_delivery": "2026-12-16",
+    "updated_at": "2026-12-14T06:45:00+07:00"
+  },
+  {
+    "order_id": "ORD-1004",
+    "phone": "0901234567",
+    "customer_name": "Trần Thu Hà",
+    "items": [
+      {
+        "sku": "STD-ALUM-FOLD",
+        "name": "Giá đỡ laptop hợp kim nhôm gập gọn",
+        "qty": 2,
+        "price_vnd": 320000
+      }
+    ],
+    "total_vnd": 640000,
+    "status": "confirmed",
+    "status_vi": "Đã xác nhận, chờ bàn giao đơn vị vận chuyển",
+    "estimated_delivery": "2026-12-17",
+    "updated_at": "2026-12-13T20:00:00+07:00"
+  },
+  {
+    "order_id": "ORD-1005",
+    "phone": "0912345678",
+    "customer_name": "Nguyễn Minh Tuấn",
+    "items": [
+      {
+        "sku": "CBL-ANKER-100W",
+        "name": "Cáp sạc nhanh Anker USB-C to C 100W (1.8m)",
+        "qty": 2,
+        "price_vnd": 290000
+      }
+    ],
+    "total_vnd": 580000,
+    "status": "confirmed",
+    "status_vi": "Đã xác nhận, chưa xuất kho",
+    "estimated_delivery": "2026-12-16",
+    "updated_at": "2026-12-14T07:30:00+07:00"
+  }
+]

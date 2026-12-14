@@ -1,0 +1,58 @@
+[
+  {
+    "sku": "KB-K2PRO-BR",
+    "name": "Bàn phím cơ KeyChron K2 Pro (Switch Brown)",
+    "category": "Bàn phím cơ",
+    "price_vnd": 2190000,
+    "stock": 14,
+    "variants": ["Đen - Switch Brown", "Đen - Switch Red"]
+  },
+  {
+    "sku": "KB-K2PRO-BL",
+    "name": "Bàn phím cơ KeyChron K2 Pro (Switch Blue)",
+    "category": "Bàn phím cơ",
+    "price_vnd": 2190000,
+    "stock": 0,
+    "variants": ["Đen - Switch Blue"]
+  },
+  {
+    "sku": "MS-MX3S-BLK",
+    "name": "Chuột không dây Logitech MX Master 3S",
+    "category": "Chuột không dây",
+    "price_vnd": 2450000,
+    "stock": 8,
+    "variants": ["Đen Graphite", "Xám Pale Gray"]
+  },
+  {
+    "sku": "HP-WH1000XM5",
+    "name": "Tai nghe chống ồn Sony WH-1000XM5",
+    "category": "Tai nghe",
+    "price_vnd": 6490000,
+    "stock": 5,
+    "variants": ["Đen", "Bạc"]
+  },
+  {
+    "sku": "HUB-UGREEN-7IN1",
+    "name": "Hub USB-C Ugreen 7-in-1 HDMI 4K",
+    "category": "Hub USB-C",
+    "price_vnd": 690000,
+    "stock": 22,
+    "variants": ["Xám không gian"]
+  },
+  {
+    "sku": "STD-ALUM-FOLD",
+    "name": "Giá đỡ laptop hợp kim nhôm gập gọn",
+    "category": "Phụ kiện laptop",
+    "price_vnd": 320000,
+    "stock": 30,
+    "variants": ["Bạc", "Xám"]
+  },
+  {
+    "sku": "CBL-ANKER-100W",
+    "name": "Cáp sạc nhanh Anker USB-C to C 100W (1.8m)",
+    "category": "Cáp sạc",
+    "price_vnd": 290000,
+    "stock": 45,
+    "variants": ["Đen 1.8m"]
+  }
+]
