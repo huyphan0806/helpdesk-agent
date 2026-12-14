@@ -1,0 +1,28 @@
+=== Câu hỏi mẫu 1 ===
+Query: Kiểm tra giúp mình đơn hàng ORD-1002 giao tới đâu rồi, SĐT 0901234567.
+Intent JSON: {"intent": "order_tracking", "order_id": "ORD-1002", "phone": "0901234567", "product_name": null, "reason": "Khách hàng tra cứu trạng thái hoặc thông tin đơn hàng."}
+Status: completed | Steps: 2/5 | Stop reason: final_answer
+Trace:
+  - Step 1 [TOOL] lookup_order({"order_id": "ORD-1002", "phone": "0901234567"}) -> {"found": true, "orders": [{"order_id": "ORD-1002", "phone": "0901234567", "customer_name": "Trần Thu Hà", "status": "shipping", "status_vi": "Đang giao hàng (kho trung chuyển TP.HCM)", "estimated_delivery": "2026-12-15", "total_vnd": 3140000, "items": [{"sku": "MS-MX3S-BLK", "name": "Chuột không dây Logitech MX Master 3S", "qty": 1}, {"sku": "HUB-UGREEN-7IN1", "name": "Hub USB-C Ugreen 7-in-1 HDMI 4K", "qty": 1}]}]}
+  - Step 2 [FINAL] Đơn ORD-1002 (Trần Thu Hà): Đang giao hàng (kho trung chuyển TP.HCM). Sản phẩm: Chuột không dây Logitech MX Master 3S (x1), Hub USB-C Ugreen 7-in-1 HDMI 4K (x1). Tổng tiền: 3,140,000đ. Dự kiến giao: 2026-12-15.
+Answer: Đơn ORD-1002 (Trần Thu Hà): Đang giao hàng (kho trung chuyển TP.HCM). Sản phẩm: Chuột không dây Logitech MX Master 3S (x1), Hub USB-C Ugreen 7-in-1 HDMI 4K (x1). Tổng tiền: 3,140,000đ. Dự kiến giao: 2026-12-15.
+
+=== Câu hỏi mẫu 2 ===
+Query: Bàn phím cơ KeyChron K2 Pro bên shop còn hàng không và giá bao nhiêu?
+Intent JSON: {"intent": "inventory_check", "order_id": null, "phone": null, "product_name": "keychron k2 pro", "reason": "Khách hàng hỏi tình trạng tồn kho hoặc giá sản phẩm."}
+Status: completed | Steps: 2/5 | Stop reason: final_answer
+Trace:
+  - Step 1 [TOOL] check_inventory({"query": "keychron k2 pro"}) -> {"found": true, "count": 2, "items": [{"sku": "KB-K2PRO-BR", "name": "Bàn phím cơ KeyChron K2 Pro (Switch Brown)", "price_vnd": 2190000, "stock": 14, "in_stock": true, "variants": ["Đen - Switch Brown", "Đen - Switch Red"]}, {"sku": "KB-K2PRO-BL", "name": "Bàn phím cơ KeyChron K2 Pro (Switch Blue)", "price_vnd": 2190000, "stock": 0, "in_stock": false, "variants": ["Đen - Switch Blue"]}]}
+  - Step 2 [FINAL] Bàn phím cơ KeyChron K2 Pro (Switch Brown) (SKU: KB-K2PRO-BR): Còn 14 sản phẩm, giá 2,190,000đ (Phiên bản: Đen - Switch Brown, Đen - Switch Red).
+Bàn phím cơ KeyChron K2 Pro (Switch Blue) (SKU: KB-K2PRO-BL): Tạm hết hàng, giá 2,190,000đ (Phiên bản: Đen - Switch Blue).
+Answer: Bàn phím cơ KeyChron K2 Pro (Switch Brown) (SKU: KB-K2PRO-BR): Còn 14 sản phẩm, giá 2,190,000đ (Phiên bản: Đen - Switch Brown, Đen - Switch Red).
+Bàn phím cơ KeyChron K2 Pro (Switch Blue) (SKU: KB-K2PRO-BL): Tạm hết hàng, giá 2,190,000đ (Phiên bản: Đen - Switch Blue).
+
+=== Câu hỏi mẫu 3 ===
+Query: Đơn ORD-1001 mình mới nhận bị kẹt phím Space, SĐT 0912345678, shop hỗ trợ đổi mới giúp mình.
+Intent JSON: {"intent": "return_refund", "order_id": "ORD-1001", "phone": "0912345678", "product_name": null, "reason": "Khách hàng yêu cầu đổi trả, bảo hành hoặc hoàn tiền."}
+Status: completed | Steps: 2/5 | Stop reason: final_answer
+Trace:
+  - Step 1 [TOOL] lookup_order({"order_id": "ORD-1001", "phone": "0912345678"}) -> {"found": true, "orders": [{"order_id": "ORD-1001", "phone": "0912345678", "customer_name": "Nguyễn Minh Tuấn", "status": "delivered", "status_vi": "Đã giao hàng thành công", "estimated_delivery": "2026-12-10", "total_vnd": 2190000, "items": [{"sku": "KB-K2PRO-BR", "name": "Bàn phím cơ KeyChron K2 Pro (Switch Brown)", "qty": 1}]}]}
+  - Step 2 [FINAL] Đã xác nhận đơn hàng ORD-1001 trong hệ thống. Yêu cầu đổi trả/bảo hành cần nhân viên CSKH kiểm tra tình trạng và phê duyệt. Yêu cầu của bạn đã được chuyển tới bộ phận hỗ trợ.
+Answer: Đã xác nhận đơn hàng ORD-1001 trong hệ thống. Yêu cầu đổi trả/bảo hành cần nhân viên CSKH kiểm tra tình trạng và phê duyệt. Yêu cầu của bạn đã được chuyển tới bộ phận hỗ trợ.
