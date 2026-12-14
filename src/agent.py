@@ -143,9 +143,14 @@ def _create_openai_client() -> tuple[Any, str]:
     from openai import OpenAI
 
     load_dotenv()
+    fitai_key = os.getenv("FITAI_API_KEY")
     openrouter_key = os.getenv("OPENROUTER_API_KEY")
     openai_key = os.getenv("OPENAI_API_KEY")
 
+    if fitai_key:
+        base_url = os.getenv("FITAI_BASE_URL", "https://api-fit.hcmus.edu.vn/v1")
+        model = os.getenv("HELPDESK_MODEL", "Qwen-27B")
+        return OpenAI(api_key=fitai_key, base_url=base_url), model
     if openrouter_key:
         model = os.getenv("HELPDESK_MODEL", "openai/gpt-4o-mini")
         return OpenAI(api_key=openrouter_key, base_url="https://openrouter.ai/api/v1"), model
@@ -153,8 +158,12 @@ def _create_openai_client() -> tuple[Any, str]:
         model = os.getenv("HELPDESK_MODEL", "gpt-4o-mini")
         return OpenAI(api_key=openai_key), model
     raise RuntimeError(
-        "Không tìm thấy OPENROUTER_API_KEY hoặc OPENAI_API_KEY để chạy chế độ --real."
+        "Không tìm thấy FITAI_API_KEY, OPENROUTER_API_KEY hoặc OPENAI_API_KEY để chạy chế độ --real."
     )
+
+
+def _strip_think_tags(text: str) -> str:
+    return re.sub(r"<think>.*?</think>", "", text, flags=re.DOTALL).strip()
 
 
 def classify_intent(
@@ -182,7 +191,7 @@ def classify_intent(
     last_error = ""
     for _ in range(max_retries + 1):
         resp = client.chat.completions.create(model=model, messages=messages, temperature=0)
-        raw = resp.choices[0].message.content or ""
+        raw = _strip_think_tags(resp.choices[0].message.content or "")
         try:
             return parse_intent_output(raw)
         except (ValidationError, ValueError) as exc:
@@ -364,7 +373,7 @@ def _real_model_turn(messages: list[dict[str, Any]]) -> dict[str, Any]:
                     "args": args,
                 }
             )
-    return {"content": msg.content or "", "tool_calls": parsed_calls}
+    return {"content": _strip_think_tags(msg.content or ""), "tool_calls": parsed_calls}
 
 
 def run_helpdesk_agent(

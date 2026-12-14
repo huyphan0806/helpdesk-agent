@@ -1,28 +1,98 @@
 === Câu hỏi mẫu 1 ===
 Query: Kiểm tra giúp mình đơn hàng ORD-1002 giao tới đâu rồi, SĐT 0901234567.
-Intent JSON: {"intent": "order_tracking", "order_id": "ORD-1002", "phone": "0901234567", "product_name": null, "reason": "Khách hàng tra cứu trạng thái hoặc thông tin đơn hàng."}
+Intent JSON: {"intent": "order_tracking", "order_id": "ORD-1002", "phone": "0901234567", "product_name": null, "reason": "Khách hàng yêu cầu kiểm tra trạng thái giao hàng của đơn hàng cụ thể (ORD-1002)."}
 Status: completed | Steps: 2/5 | Stop reason: final_answer
 Trace:
   - Step 1 [TOOL] lookup_order({"order_id": "ORD-1002", "phone": "0901234567"}) -> {"found": true, "orders": [{"order_id": "ORD-1002", "phone": "0901234567", "customer_name": "Trần Thu Hà", "status": "shipping", "status_vi": "Đang giao hàng (kho trung chuyển TP.HCM)", "estimated_delivery": "2026-12-15", "total_vnd": 3140000, "items": [{"sku": "MS-MX3S-BLK", "name": "Chuột không dây Logitech MX Master 3S", "qty": 1}, {"sku": "HUB-UGREEN-7IN1", "name": "Hub USB-C Ugreen 7-in-1 HDMI 4K", "qty": 1}]}]}
-  - Step 2 [FINAL] Đơn ORD-1002 (Trần Thu Hà): Đang giao hàng (kho trung chuyển TP.HCM). Sản phẩm: Chuột không dây Logitech MX Master 3S (x1), Hub USB-C Ugreen 7-in-1 HDMI 4K (x1). Tổng tiền: 3,140,000đ. Dự kiến giao: 2026-12-15.
-Answer: Đơn ORD-1002 (Trần Thu Hà): Đang giao hàng (kho trung chuyển TP.HCM). Sản phẩm: Chuột không dây Logitech MX Master 3S (x1), Hub USB-C Ugreen 7-in-1 HDMI 4K (x1). Tổng tiền: 3,140,000đ. Dự kiến giao: 2026-12-15.
+  - Step 2 [FINAL] Chào bạn, mình đã tra cứu đơn hàng **ORD-1002** (SĐT 0901234567) giúp bạn rồi ạ:
+
+📦 **Trạng thái:** Đang giao hàng – hiện đơn đang ở **kho trung chuyển TP.HCM**
+
+📅 **Dự kiến giao:** 15/12/2026
+
+💰 **Tổng tiền:** 3.140.000 VNĐ
+
+🛒 **Sản phẩm trong đơn:**
+1. Chuột không dây Logitech MX Master 3S (MS-MX3S-BLK) – 1 cái
+2. Hub USB-C Ugreen 7-in-1 HDMI 4K (HUB-UGREEN-7IN1) – 1 cái
+
+Đơn đang được xử lý bình thường, bạn cứ yên tâm nhé. Nếu có vấn đề gì (chậm giao, đổi trả, khiếu nại...), bạn cứ nhắn mình để được hỗ trợ hoặc chuyển cho nhân viên CSKH chuyên trách. 😊
+Answer: Chào bạn, mình đã tra cứu đơn hàng **ORD-1002** (SĐT 0901234567) giúp bạn rồi ạ:
+
+📦 **Trạng thái:** Đang giao hàng – hiện đơn đang ở **kho trung chuyển TP.HCM**
+
+📅 **Dự kiến giao:** 15/12/2026
+
+💰 **Tổng tiền:** 3.140.000 VNĐ
+
+🛒 **Sản phẩm trong đơn:**
+1. Chuột không dây Logitech MX Master 3S (MS-MX3S-BLK) – 1 cái
+2. Hub USB-C Ugreen 7-in-1 HDMI 4K (HUB-UGREEN-7IN1) – 1 cái
+
+Đơn đang được xử lý bình thường, bạn cứ yên tâm nhé. Nếu có vấn đề gì (chậm giao, đổi trả, khiếu nại...), bạn cứ nhắn mình để được hỗ trợ hoặc chuyển cho nhân viên CSKH chuyên trách. 😊
 
 === Câu hỏi mẫu 2 ===
 Query: Bàn phím cơ KeyChron K2 Pro bên shop còn hàng không và giá bao nhiêu?
-Intent JSON: {"intent": "inventory_check", "order_id": null, "phone": null, "product_name": "keychron k2 pro", "reason": "Khách hàng hỏi tình trạng tồn kho hoặc giá sản phẩm."}
+Intent JSON: {"intent": "inventory_check", "order_id": null, "phone": null, "product_name": "KeyChron K2 Pro", "reason": "Khách hàng hỏi về tình trạng còn hàng và giá của sản phẩm cụ thể."}
 Status: completed | Steps: 2/5 | Stop reason: final_answer
 Trace:
-  - Step 1 [TOOL] check_inventory({"query": "keychron k2 pro"}) -> {"found": true, "count": 2, "items": [{"sku": "KB-K2PRO-BR", "name": "Bàn phím cơ KeyChron K2 Pro (Switch Brown)", "price_vnd": 2190000, "stock": 14, "in_stock": true, "variants": ["Đen - Switch Brown", "Đen - Switch Red"]}, {"sku": "KB-K2PRO-BL", "name": "Bàn phím cơ KeyChron K2 Pro (Switch Blue)", "price_vnd": 2190000, "stock": 0, "in_stock": false, "variants": ["Đen - Switch Blue"]}]}
-  - Step 2 [FINAL] Bàn phím cơ KeyChron K2 Pro (Switch Brown) (SKU: KB-K2PRO-BR): Còn 14 sản phẩm, giá 2,190,000đ (Phiên bản: Đen - Switch Brown, Đen - Switch Red).
-Bàn phím cơ KeyChron K2 Pro (Switch Blue) (SKU: KB-K2PRO-BL): Tạm hết hàng, giá 2,190,000đ (Phiên bản: Đen - Switch Blue).
-Answer: Bàn phím cơ KeyChron K2 Pro (Switch Brown) (SKU: KB-K2PRO-BR): Còn 14 sản phẩm, giá 2,190,000đ (Phiên bản: Đen - Switch Brown, Đen - Switch Red).
-Bàn phím cơ KeyChron K2 Pro (Switch Blue) (SKU: KB-K2PRO-BL): Tạm hết hàng, giá 2,190,000đ (Phiên bản: Đen - Switch Blue).
+  - Step 1 [TOOL] check_inventory({"query": "KeyChron K2 Pro"}) -> {"found": true, "count": 2, "items": [{"sku": "KB-K2PRO-BR", "name": "Bàn phím cơ KeyChron K2 Pro (Switch Brown)", "price_vnd": 2190000, "stock": 14, "in_stock": true, "variants": ["Đen - Switch Brown", "Đen - Switch Red"]}, {"sku": "KB-K2PRO-BL", "name": "Bàn phím cơ KeyChron K2 Pro (Switch Blue)", "price_vnd": 2190000, "stock": 0, "in_stock": false, "variants": ["Đen - Switch Blue"]}]}
+  - Step 2 [FINAL] Chào bạn, bên shop hiện có thông tin tồn kho của **Bàn phím cơ KeyChron K2 Pro** như sau:
+
+- **Switch Brown** (màu Đen): ✅ **Còn hàng** – 14 chiếc
+- **Switch Blue** (màu Đen): ❌ **Hết hàng**
+
+**Giá bán:** 2.190.000₫ (áp dụng cho cả 2 phiên bản)
+
+Bạn muốn đặt phiên bản Switch Brown không ạ? Nếu cần, mình có thể hỗ trợ thêm thông tin chi tiết hoặc tư vấn phiên bản khác phù hợp với nhu cầu của bạn. 😊
+Answer: Chào bạn, bên shop hiện có thông tin tồn kho của **Bàn phím cơ KeyChron K2 Pro** như sau:
+
+- **Switch Brown** (màu Đen): ✅ **Còn hàng** – 14 chiếc
+- **Switch Blue** (màu Đen): ❌ **Hết hàng**
+
+**Giá bán:** 2.190.000₫ (áp dụng cho cả 2 phiên bản)
+
+Bạn muốn đặt phiên bản Switch Brown không ạ? Nếu cần, mình có thể hỗ trợ thêm thông tin chi tiết hoặc tư vấn phiên bản khác phù hợp với nhu cầu của bạn. 😊
 
 === Câu hỏi mẫu 3 ===
 Query: Đơn ORD-1001 mình mới nhận bị kẹt phím Space, SĐT 0912345678, shop hỗ trợ đổi mới giúp mình.
-Intent JSON: {"intent": "return_refund", "order_id": "ORD-1001", "phone": "0912345678", "product_name": null, "reason": "Khách hàng yêu cầu đổi trả, bảo hành hoặc hoàn tiền."}
+Intent JSON: {"intent": "return_refund", "order_id": "ORD-1001", "phone": "0912345678", "product_name": null, "reason": "Khách hàng báo lỗi sản phẩm (kẹt phím Space) và yêu cầu đổi mới hàng, thuộc phạm vi đổi trả/hỗ trợ hậu mãi."}
 Status: completed | Steps: 2/5 | Stop reason: final_answer
 Trace:
   - Step 1 [TOOL] lookup_order({"order_id": "ORD-1001", "phone": "0912345678"}) -> {"found": true, "orders": [{"order_id": "ORD-1001", "phone": "0912345678", "customer_name": "Nguyễn Minh Tuấn", "status": "delivered", "status_vi": "Đã giao hàng thành công", "estimated_delivery": "2026-12-10", "total_vnd": 2190000, "items": [{"sku": "KB-K2PRO-BR", "name": "Bàn phím cơ KeyChron K2 Pro (Switch Brown)", "qty": 1}]}]}
-  - Step 2 [FINAL] Đã xác nhận đơn hàng ORD-1001 trong hệ thống. Yêu cầu đổi trả/bảo hành cần nhân viên CSKH kiểm tra tình trạng và phê duyệt. Yêu cầu của bạn đã được chuyển tới bộ phận hỗ trợ.
-Answer: Đã xác nhận đơn hàng ORD-1001 trong hệ thống. Yêu cầu đổi trả/bảo hành cần nhân viên CSKH kiểm tra tình trạng và phê duyệt. Yêu cầu của bạn đã được chuyển tới bộ phận hỗ trợ.
+  - Step 2 [FINAL] Cảm ơn anh Tuấn đã phản hồi. Em đã tra cứu đơn hàng của anh:
+
+- **Đơn hàng:** ORD-1001
+- **Sản phẩm:** Bàn phím cơ KeyChron K2 Pro (Switch Brown) – 1 chiếc
+- **Trạng thái:** Đã giao hàng thành công
+- **Tổng tiền:** 2.190.000đ
+
+Về việc **đổi mới do lỗi kẹt phím Space**, đây là yêu cầu thuộc quy trình đổi trả/bảo hành nên em không thể xử lý trực tiếp qua kênh này. Em xin hướng dẫn anh như sau:
+
+1. **Giữ nguyên sản phẩm, hộp và phụ kiện** đầy đủ, chưa tháo rời hay làm biến dạng.
+2. **Chụp ảnh/quay video** hiện tượng kẹt phím Space để làm bằng chứng khi kiểm tra.
+3. **Liên hệ bộ phận CSKH/bảo hành** của NovaTech Store để được hỗ trợ đổi mới:
+   - Gọi hotline CSKH của shop (số hotline được in trên hóa đơn/bao bì).
+   - Hoặc mang sản phẩm kèm **hóa đơn/mã đơn ORD-1001** đến trực tiếp cửa hàng.
+
+Nhân viên CSKH sẽ kiểm tra lỗi và hướng dẫn anh quy trình đổi mới theo chính sách bảo hành của cửa hàng.
+
+Anh có cần em hỗ trợ thêm thông tin gì khác không ạ?
+Answer: Cảm ơn anh Tuấn đã phản hồi. Em đã tra cứu đơn hàng của anh:
+
+- **Đơn hàng:** ORD-1001
+- **Sản phẩm:** Bàn phím cơ KeyChron K2 Pro (Switch Brown) – 1 chiếc
+- **Trạng thái:** Đã giao hàng thành công
+- **Tổng tiền:** 2.190.000đ
+
+Về việc **đổi mới do lỗi kẹt phím Space**, đây là yêu cầu thuộc quy trình đổi trả/bảo hành nên em không thể xử lý trực tiếp qua kênh này. Em xin hướng dẫn anh như sau:
+
+1. **Giữ nguyên sản phẩm, hộp và phụ kiện** đầy đủ, chưa tháo rời hay làm biến dạng.
+2. **Chụp ảnh/quay video** hiện tượng kẹt phím Space để làm bằng chứng khi kiểm tra.
+3. **Liên hệ bộ phận CSKH/bảo hành** của NovaTech Store để được hỗ trợ đổi mới:
+   - Gọi hotline CSKH của shop (số hotline được in trên hóa đơn/bao bì).
+   - Hoặc mang sản phẩm kèm **hóa đơn/mã đơn ORD-1001** đến trực tiếp cửa hàng.
+
+Nhân viên CSKH sẽ kiểm tra lỗi và hướng dẫn anh quy trình đổi mới theo chính sách bảo hành của cửa hàng.
+
+Anh có cần em hỗ trợ thêm thông tin gì khác không ạ?
